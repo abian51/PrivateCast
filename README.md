@@ -10,9 +10,9 @@ PrivateCast 是一个自托管的小型私人直播工具。房主把屏幕、�
 
 | 平台 | 使用方法 |
 | --- | --- |
-| Windows x64 | 双击 `PrivateCast.exe`，无需安装 Python。若仓库已发布预编译版本，可在 GitHub Releases 下载。 |
+| Windows x64 | 从 [GitHub Releases](https://github.com/abian51/PrivateCast/releases/latest) 下载并双击 `PrivateCast.exe`，无需安装 Python。 |
 | macOS | 使用 [macOS 版本](maczhibo/README.md)运行源码，或按说明在 Mac 上构建安装包。 |
-| Android 13 及以上 | 使用 [Android 观众端](android/README.md)加入房间。电脑负责开播。 |
+| Android 13 及以上 | 从 [GitHub Releases](https://github.com/abian51/PrivateCast/releases/latest) 下载 `PrivateCast-Android.apk`，使用 [Android 观众端](android/README.md)加入房间。 |
 | 浏览器 | 访客可以直接打开邀请链接。远程浏览器开麦或开摄像头需要可信 HTTPS。 |
 
 Windows EXE 的菜单包含四个入口：
@@ -65,9 +65,9 @@ PrivateCast is a small, self-hosted private streaming tool. Hosts can share a sc
 
 | Platform | How to use it |
 | --- | --- |
-| Windows x64 | Double-click `PrivateCast.exe`. Python is unnecessary for the packaged app. If a prebuilt version has been published, download it from the repository’s GitHub Releases. |
+| Windows x64 | Download `PrivateCast.exe` from [GitHub Releases](https://github.com/abian51/PrivateCast/releases/latest) and double-click it. The packaged app runs without a separate Python installation. |
 | macOS | Follow the [macOS instructions](maczhibo/README.md) to run from source or build an installer on a Mac. |
-| Android 13 or later | Use the [Android viewer](android/README.md) to join a room hosted on a computer. |
+| Android 13 or later | Download `PrivateCast-Android.apk` from [GitHub Releases](https://github.com/abian51/PrivateCast/releases/latest) and use the [Android viewer](android/README.md) to join a room. |
 | Browser | Guests can open the invitation link directly. Remote browser access to the microphone or camera requires trusted HTTPS. |
 
 The Windows EXE offers four menu options:

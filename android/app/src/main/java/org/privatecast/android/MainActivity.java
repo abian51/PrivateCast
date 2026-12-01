@@ -302,7 +302,7 @@ public final class MainActivity extends Activity {
                     case "connect": connect(id, reply); break;
                     case "send":
                         WebSocket outbound = sockets.get(id);
-                        if (outbound != null) outbound.send(body);
+                        if (outbound != null && isViewerMessage(new JSONObject(body))) outbound.send(body);
                         break;
                     case "close":
                         WebSocket closing = sockets.get(id);
@@ -313,6 +313,15 @@ public final class MainActivity extends Activity {
             } catch (JSONException ignored) {
                 // Ignore malformed messages from the page.
             }
+        }
+
+        private boolean isViewerMessage(JSONObject message) {
+            return switch (message.optString("type")) {
+                case "auth" -> "guest".equals(message.optString("role"));
+                case "signal" -> "host".equals(message.optString("to"));
+                case "danmaku" -> true;
+                default -> false;
+            };
         }
 
         private void request(int id, String path, String body, JavaScriptReplyProxy reply) {

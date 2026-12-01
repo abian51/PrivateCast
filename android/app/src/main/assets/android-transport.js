@@ -22,7 +22,10 @@
       socket.readyState = WebSocket.OPEN;
       socket.onopen?.();
     } else if (kind === "message") {
-      socket.onmessage?.({ data: message.body });
+      const incoming = JSON.parse(message.body);
+      if (incoming.type.startsWith("control-")) return;
+      if (incoming.type === "ready") delete incoming.control;
+      socket.onmessage?.({ data: JSON.stringify(incoming) });
     } else if (kind === "close") {
       sockets.delete(id);
       socket.readyState = WebSocket.CLOSED;
