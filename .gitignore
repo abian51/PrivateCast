@@ -1,0 +1,12 @@
+.venv/
+.venv-win/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+privatecast-last-error.txt
+build/
+dist/
+*.spec
+!/PrivateCast.spec
+/PrivateCast.exe
+/maczhibo.zip

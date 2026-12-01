@@ -1,0 +1,158 @@
+{
+  "$schema": "https://simple-acme.com/schema/settings.json",
+  "Client": {
+    "ClientName": "simple-acme",
+    "ConfigurationPath": null,
+    "LogPath": null,
+    "VersionCheck": false
+  },
+  "UI": {
+    "DateFormat": "yyyy/M/d",
+    "PageSize": 50,
+    "TextEncoding": "utf-8",
+    "Color": {
+      "Background": null
+    }
+  },
+  "Acme": {
+    "DefaultBaseUri": "https://acme-v02.api.letsencrypt.org/",
+    "DefaultBaseUriTest": "https://acme-staging-v02.api.letsencrypt.org/",
+    "DefaultBaseUriImport": "https://acme-v01.api.letsencrypt.org/",
+    "PostAsGet": true,
+    "ValidateServerCertificate": true,
+    "RetryCount": 15,
+    "RetryInterval": 5,
+    "PreferredIssuer": null,
+    "CertificateProfile": null,
+    "MaxDomains": 100,
+    "PublicSuffixListUri": "https://publicsuffix.org/list/public_suffix_list.dat"
+  },
+  "Execution": {
+    "DefaultPreExecutionScript": null,
+    "DefaultPostExecutionScript": null
+  },
+  "Proxy": {
+    "Url": "[System]",
+    "UserName": null,
+    "Password": null
+  },
+  "Cache": {
+    "ReuseDays": 1,
+    "DeleteStaleFiles": false,
+    "DeleteStaleFilesDays": 120,
+    "Path": null,
+    "ProtectionMode": "default"
+  },
+  "ScheduledTask": {
+    "RenewalDays": 55,
+    "RenewalDaysRange": 0,
+    "RenewalMinimumValidDays": null,
+    "RenewalDisableServerSchedule": false,
+    "RandomDelay": "04:00:00",
+    "StartBoundary": "09:00:00",
+    "ExecutionTimeLimit": "02:00:00"
+  },
+  "Notification": {
+    "ComputerName": null,
+    "Email": {
+      "SmtpServer": null,
+      "SmtpLocalDomain": null,
+      "SmtpPort": 25,
+      "SmtpUser": null,
+      "SmtpPassword": null,
+      "SmtpSecure": false,
+      "SmtpSecureMode": 1,
+      "SenderName": null,
+      "SenderAddress": null,
+      "ReceiverAddresses": [],
+      "NotifyOnSuccess": false
+    },
+    "Script": {
+      "Path": null,
+      "Parameters": null,
+      "NotifyOnSuccess": false
+    }
+  },
+  "Security": {
+    "EncryptConfig": true,
+    "FriendlyNameDateTimeStamp": true,
+    "AllowDangerousCertificateReparse": false
+  },
+  "Script": {
+    "Timeout": 600,
+    "PowershellExecutablePath": "powershell.exe"
+  },
+  "Source": {
+    "DefaultSource": null
+  },
+  "Validation": {
+    "DefaultValidation": null,
+    "DefaultValidationMode": null,
+    "DisableMultiThreading": true,
+    "ParallelBatchSize": 20,
+    "CleanupFolders": true,
+    "PreValidateDns": true,
+    "PreValidateDnsRetryCount": 10,
+    "PreValidateDnsRetryInterval": 30,
+    "PreValidateDnsLocal": false,
+    "DnsPropagationDelay": 30,
+    "AllowDnsSubstitution": true,
+    "DnsServers": [ "[System]" ],
+    "Ftp": {
+      "UseGnuTls": false
+    }
+  },
+  "Order": {
+    "DefaultOrder": null,
+    "DefaultValidDays": null
+  },
+  "Csr": {
+    "DefaultCsr": null,
+    "Rsa": {
+      "KeyBits": 3072,
+      "SignatureAlgorithm": "SHA512withRSA"
+    },
+    "Ec": {
+      "CurveName": "secp384r1",
+      "SignatureAlgorithm": "SHA512withECDSA"
+    }
+  },
+  "Store": {
+    "DefaultStore": null,
+    "CertificateStore": {
+      "DefaultStore": null,
+      "PrivateKeyExportable": false,
+      "UseNextGenerationCryptoApi": false
+    },
+    "CentralSsl": {
+      "DefaultPath": null,
+      "DefaultPassword": null,
+      "DefaultProtectionMode": "default"
+    },
+    "PemFiles": {
+      "DefaultPath": null,
+      "DefaultPassword": null,
+      "KeyFormat": null
+    },
+    "PfxFile": {
+      "DefaultPath": null,
+      "DefaultPassword": null,
+      "DefaultProtectionMode": "default"
+    }
+  },
+  "Installation": {
+    "DefaultInstallation": null,
+    "IIS": {
+      "BindingFlags": [ "None" ]
+    }
+  },
+  "Secrets": {
+    "Json": {
+      "FilePath": null
+    },
+    "Script": {
+      "Get": null,
+      "GetArguments": null
+    }
+  }
+}

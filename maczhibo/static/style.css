@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Microsoft YaHei", system-ui, sans-serif;
+  background: #0b0d10;
+  color: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: #0b0d10; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+
+.shell { width: min(1180px, 100%); margin: 0 auto; padding: 22px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.brand { margin: 0; font-size: 1.25rem; letter-spacing: -.02em; }
+.subtle { color: #9aa4af; font-size: .9rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; }
+.panel { background: #15191f; border: 1px solid #262d36; border-radius: 14px; overflow: hidden; }
+.stage { position: relative; aspect-ratio: 16 / 9; background: #050607; display: grid; place-items: center; }
+video { width: 100%; height: 100%; object-fit: contain; background: #050607; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #aeb7c2; text-align: center; background: #080a0d; }
+.empty[hidden] { display: none; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; }
+.stream-settings { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 14px 0; }
+.stream-settings label { display: grid; gap: 6px; color: #aeb7c2; font-size: .88rem; }
+.stream-settings select { min-width: 130px; border: 1px solid #394452; border-radius: 8px; padding: 8px 10px; color: #fff; background: #0e1115; }
+.stream-settings select:focus { outline: 2px solid #4d76ff; outline-offset: 1px; }
+.stage:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; background: #000; }
+.stage:fullscreen video { object-fit: contain; }
+.camera-pip { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: min(26%, 260px); height: auto; aspect-ratio: 16 / 9; border: 2px solid #6f83a0; border-radius: 10px; background: #050607; box-shadow: 0 8px 28px #000a; object-fit: cover; }
+.section-title { margin-top: 22px !important; }
+.camera-grid { display: grid; gap: 10px; }
+.camera-tile { display: grid; gap: 5px; }
+.camera-tile video { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; background: #050607; }
+.camera-tile span { color: #aeb7c2; font-size: .82rem; overflow-wrap: anywhere; }
+.button { border: 1px solid #394452; border-radius: 9px; padding: 9px 14px; color: #f5f7fa; background: #232a33; }
+.button:hover { background: #2b3541; }
+.button.primary { border-color: #4d76ff; background: #315de4; }
+.button.danger { border-color: #6c3437; background: #492427; }
+.side { padding: 16px; }
+.side h2 { margin: 0 0 12px; font-size: 1rem; }
+.members { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.members li { padding: 9px 10px; border-radius: 8px; background: #1d232b; overflow-wrap: anywhere; }
+.notice { min-height: 22px; margin: 10px 14px 14px; color: #ffcc72; font-size: .92rem; }
+.notice.error { color: #ff8d92; }
+.link-row { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.link-box { min-width: 0; max-width: 430px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #aebbd0; }
+.join-card { width: min(430px, calc(100% - 32px)); margin: 10vh auto; padding: 24px; }
+.join-card h1 { margin-top: 0; }
+.field { display: grid; gap: 7px; margin: 15px 0; }
+.field input { width: 100%; border: 1px solid #394452; border-radius: 9px; padding: 11px 12px; color: #fff; background: #0e1115; }
+.field input:focus { outline: 2px solid #4d76ff; outline-offset: 1px; }
+.join-card .button { width: 100%; margin-top: 8px; }
+.viewer[hidden], .join-card[hidden] { display: none; }
+.range { display: inline-flex; align-items: center; gap: 7px; color: #aeb7c2; }
+
+@media (max-width: 760px) {
+  .shell { padding: 12px; }
+  .layout { grid-template-columns: 1fr; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+}

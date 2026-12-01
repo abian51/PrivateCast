@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+def guestAssetDirectory = layout.buildDirectory.dir('generated/guestAssets')
+def guestAssets = tasks.register('copyGuestAssets', Sync) {
+    from(rootProject.file('../static')) {
+        include 'guest.html', 'style.css', 'rtc.js'
+    }
+    into(guestAssetDirectory)
+}
+
+android {
+    namespace 'org.privatecast.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.privatecast.android'
+        minSdk 33
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir(guestAssetDirectory)
+}
+
+tasks.named('preBuild') {
+    dependsOn(guestAssets)
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

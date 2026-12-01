@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivateCast 房主</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-role="host">
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">PrivateCast · 房主</h1>
+        <span class="subtle">仅本机可访问的控制页</span>
+      </div>
+      <div class="link-row">
+        <span id="guest-link" class="link-box">正在准备链接…</span>
+        <button id="copy-link" class="button">复制链接</button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="panel">
+        <div class="stage">
+          <video id="preview" autoplay muted playsinline></video>
+          <video id="host-camera-preview" class="camera-pip" autoplay muted playsinline hidden></video>
+          <div id="host-empty" class="empty">点击“开始共享”，然后在浏览器弹窗中选择屏幕、窗口或标签页。</div>
+          <div id="danmaku-layer" class="danmaku-layer" aria-hidden="true"></div>
+        </div>
+        <div class="stream-settings" aria-label="直播画质设置">
+          <label>分辨率
+            <select id="resolution">
+              <option value="auto" selected>自动</option>
+              <option value="1280x720">720p</option>
+              <option value="1920x1080">1080p</option>
+              <option value="2560x1440">2K（1440p）</option>
+              <option value="native">原始分辨率</option>
+            </select>
+          </label>
+          <label>直播与远控帧率
+            <select id="frame-rate">
+              <option value="auto" selected>自动</option>
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+            </select>
+          </label>
+          <label>视频码率
+            <select id="bitrate">
+              <option value="auto" selected>自动</option>
+              <option value="2500">2.5 Mbps</option>
+              <option value="5000">5 Mbps</option>
+              <option value="8000">8 Mbps</option>
+              <option value="12000">12 Mbps</option>
+            </select>
+          </label>
+          <span class="subtle" id="capture-status" role="status"></span>
+        </div>
+        <div class="controls">
+          <button id="share" class="button primary">开始共享</button>
+          <button id="mic" class="button">开启麦克风</button>
+          <button id="host-camera-toggle" class="button">开启摄像头</button>
+          <button id="unlock-audio" class="button">启用来宾声音</button>
+          <button id="shutdown" class="button danger">退出程序</button>
+        </div>
+        <form id="danmaku-form" class="danmaku-form">
+          <input id="danmaku-input" aria-label="弹幕内容" placeholder="发条弹幕" maxlength="80" required>
+          <button class="button" type="submit">发送</button>
+          <button id="danmaku-toggle" class="button" type="button" aria-pressed="true">显示弹幕</button>
+          <span id="danmaku-status" role="status"></span>
+        </form>
+        <p id="notice" class="notice" role="status"></p>
+        <details class="remote-control" id="remote-host" hidden>
+          <summary>远程控制</summary>
+          <p class="subtle">仅支持单显示器整屏共享和 HTTPS 邀请链接。可点击撤销，或按住本机 F12 拦截下一次远程输入并撤权。</p>
+          <form id="remote-settings">
+            <label><input id="remote-requests" type="checkbox"> 允许观众提交控制申请</label>
+            <label class="field">直连账号<input id="remote-account" maxlength="64" autocomplete="off"></label>
+            <label class="field">直连密码<input id="remote-password" type="password" maxlength="128" autocomplete="new-password" placeholder="至少 12 字符，同时留空可关闭直连"></label>
+            <button class="button" type="submit">应用直连设置</button>
+            <button class="button danger" id="remote-revoke" type="button">撤销控制</button>
+            <button class="button" id="remote-reset" type="button" hidden>解除停用</button>
+          </form>
+          <p id="remote-host-status" role="status"></p>
+          <ul id="remote-pending" class="members"></ul>
+        </details>
+      </section>
+      <aside class="panel side">
+        <h2>当前在线</h2>
+        <ul id="members" class="members"><li class="subtle">暂无访客</li></ul>
+        <h2 class="section-title">观众摄像头</h2>
+        <div id="guest-cameras" class="camera-grid"><p class="subtle">暂无观众画面</p></div>
+        <h2 class="section-title">弹幕记录</h2>
+        <ol id="danmaku-history" class="danmaku-history" aria-label="弹幕记录" tabindex="0"></ol>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/rtc.js" defer></script>
+</body>
+</html>

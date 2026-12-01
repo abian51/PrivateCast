@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivateCast 房主</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-role="host">
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">PrivateCast · 房主</h1>
+        <span class="subtle">仅本机可访问的控制页</span>
+      </div>
+      <div class="link-row">
+        <span id="guest-link" class="link-box">正在准备链接…</span>
+        <button id="copy-link" class="button">复制链接</button>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="panel">
+        <div class="stage">
+          <video id="preview" autoplay muted playsinline></video>
+          <video id="host-camera-preview" class="camera-pip" autoplay muted playsinline hidden></video>
+          <div id="host-empty" class="empty">点击“开始共享”，然后在浏览器弹窗中选择屏幕、窗口或标签页。</div>
+        </div>
+        <div class="stream-settings" aria-label="直播画质设置">
+          <label>分辨率
+            <select id="resolution">
+              <option value="1280x720">720p</option>
+              <option value="1920x1080" selected>1080p</option>
+              <option value="2560x1440">1440p</option>
+              <option value="native">原始分辨率</option>
+            </select>
+          </label>
+          <label>帧率
+            <select id="frame-rate">
+              <option value="30">30 FPS</option>
+              <option value="60" selected>60 FPS</option>
+            </select>
+          </label>
+          <label>视频码率
+            <select id="bitrate">
+              <option value="2500">2.5 Mbps</option>
+              <option value="5000" selected>5 Mbps</option>
+              <option value="8000">8 Mbps</option>
+              <option value="12000">12 Mbps</option>
+            </select>
+          </label>
+        </div>
+        <div class="controls">
+          <button id="share" class="button primary">开始共享</button>
+          <button id="mic" class="button">开启麦克风</button>
+          <button id="host-camera-toggle" class="button">开启摄像头</button>
+          <button id="unlock-audio" class="button">启用来宾声音</button>
+          <button id="shutdown" class="button danger">退出程序</button>
+        </div>
+        <p id="notice" class="notice" role="status"></p>
+      </section>
+      <aside class="panel side">
+        <h2>当前在线</h2>
+        <ul id="members" class="members"><li class="subtle">暂无访客</li></ul>
+        <h2 class="section-title">观众摄像头</h2>
+        <div id="guest-cameras" class="camera-grid"><p class="subtle">暂无观众画面</p></div>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/rtc.js" defer></script>
+</body>
+</html>

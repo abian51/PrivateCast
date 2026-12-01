@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrivateCast</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-role="guest">
+  <section id="join-card" class="panel join-card">
+    <h1 class="brand">加入私人直播间</h1>
+    <p class="subtle">本机会记住本次直播的登录状态，不会保存房间密码。</p>
+    <form id="join-form">
+      <label class="field">昵称
+        <input id="nickname" maxlength="20" autocomplete="off" required>
+      </label>
+      <label id="password-field" class="field" hidden>房间密码
+        <input id="password" type="password" autocomplete="current-password">
+      </label>
+      <button class="button primary" type="submit">进入房间</button>
+    </form>
+    <p id="join-error" class="notice error" role="alert"></p>
+  </section>
+
+  <main id="viewer" class="shell viewer" hidden>
+    <header class="topbar">
+      <div>
+        <h1 class="brand">PrivateCast</h1>
+        <span class="subtle">私人直播间</span>
+      </div>
+    </header>
+    <div class="layout">
+      <section class="panel">
+        <div class="stage">
+          <video id="remote-video" autoplay playsinline></video>
+          <video id="host-camera" class="camera-pip" autoplay playsinline muted hidden></video>
+          <div id="guest-empty" class="empty">房主尚未开始共享。</div>
+        </div>
+        <div class="controls">
+          <button id="guest-mic" class="button">开启麦克风</button>
+          <button id="guest-camera" class="button">开启摄像头</button>
+          <button id="play" class="button">播放 / 开启声音</button>
+          <button id="fullscreen" class="button">全屏观看</button>
+          <label class="range">音量 <input id="volume" type="range" min="0" max="1" value="1" step="0.05"></label>
+          <button id="leave" class="button danger">退出房间</button>
+        </div>
+        <p id="guest-notice" class="notice" role="status"></p>
+      </section>
+      <aside class="panel side">
+        <h2>当前在线</h2>
+        <ul id="guest-members" class="members"><li>房主</li></ul>
+      </aside>
+    </div>
+  </main>
+  <script src="/static/rtc.js" defer></script>
+</body>
+</html>

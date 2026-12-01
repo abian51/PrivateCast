@@ -1,0 +1,4 @@
+* text=auto
+*.cmd text eol=crlf
+*.command text eol=lf
+tools/simple-acme/** -text whitespace=cr-at-eol
